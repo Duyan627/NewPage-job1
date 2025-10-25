@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 2分钟后自动跳转到山东师范大学首页 -->
+    <meta http-equiv="refresh" content="120; url=https://www.sdnu.edu.cn">
+    <title>综合HTML页面 - 5个题目</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Microsoft YaHei', sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+        
+        header {
+            background: linear-gradient(135deg, #1a2a6c, #2a5298);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+        
+        .countdown-container {
+            background: rgba(255, 255, 255, 0.15);
+            padding: 15px;
+            border-radius: 8px;
+            display: inline-block;
+            margin-top: 10px;
+        }
+        
+        .countdown {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+        
+        .content {
+            padding: 30px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+            padding: 25px;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        h2 {
+            color: #2a5298;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #eaeaea;
+            display: flex;
+            align-items: center;
+        }
+        
+        h2::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 22px;
+            background: #2a5298;
+            margin-right: 12px;
+            border-radius: 2px;
+        }
+        
+        .company-list h1, .company-list h2, .company-list h3, 
+        .company-list h4, .company-list h5, .company-list h6 {
+            margin: 15px 0;
+            padding: 10px 15px;
+            border-radius: 5px;
+            background: #f8f9fa;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .company-list h1 {
+            color: #1a2a6c;
+            border-left: 5px solid #1a2a6c;
+        }
+        
+        .company-list h2 {
+            color: #2a5298;
+            border-left: 5px solid #2a5298;
+        }
+        
+        .company-list h3 {
+            color: #3a6bc9;
+            border-left: 5px solid #3a6bc9;
+        }
+        
+        .company-list h4 {
+            color: #4a85f4;
+            border-left: 5px solid #4a85f4;
+        }
+        
+        .company-list h5 {
+            color: #5a9fff;
+            border-left: 5px solid #5a9fff;
+        }
+        
+        .company-list h6 {
+            color: #6ab9ff;
+            border-left: 5px solid #6ab9ff;
+        }
+        
+        .poem {
+            margin-bottom: 20px;
+            padding: 15px;
+            background-color: white;
+            border-radius: 5px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-left: 4px solid #81D8D0;
+        }
+        
+        .title {
+            font-family: 'FangSong', serif;
+            font-size: 18px;
+            color: #81D8D0;
+            margin-bottom: 8px;
+        }
+        
+        .author {
+            font-family: 'LiSu', serif;
+            font-size: 16px;
+            color: #EC8136;
+            margin-bottom: 10px;
+        }
+        
+        .content {
+            font-family: 'KaiTi', serif;
+            font-size: 16px;
+            color: #AE2423;
+            line-height: 1.8;
+            white-space: pre-line;
+        }
+        
+        .category {
+            margin: 20px 0;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-left: 4px solid #e6c9a8;
+        }
+        
+        .category h3 {
+            color: #8b5a2b;
+            margin-top: 0;
+        }
+        
+        ul {
+            padding-left: 20px;
+        }
+        
+        li {
+            margin: 8px 0;
+            padding: 5px 0;
+        }
+        
+        .fruits ul {
+            list-style-type: square;
+        }
+        
+        .vegetables ul {
+            list-style-type: disc;
+        }
+        
+        .meats ul {
+            list-style-type: circle;
+        }
+        
+        .car-category {
+            margin-bottom: 30px;
+            border-bottom: 1px solid #eaeaea;
+            padding-bottom: 20px;
+        }
+        
+        .car-category:last-child {
+            border-bottom: none;
+            margin-bottom: 0;
+        }
+        
+        ol {
+            list-style: none;
+            counter-reset: item;
+            padding-left: 10px;
+        }
+        
+        .car-list li {
+            counter-increment: item;
+            margin-bottom: 15px;
+            padding: 15px 20px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 4px solid transparent;
+        }
+        
+        .car-list li:hover {
+            background: #edf2ff;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+        }
+        
+        .car-list li::before {
+            content: counter(item) ". ";
+            font-weight: bold;
+            color: #2a5298;
+            margin-right: 10px;
+            font-size: 18px;
+        }
+        
+        .european-american li::before {
+            color: #1e3c72;
+        }
+        
+        .japanese-korean li::before {
+            content: counter(item, upper-alpha) ". ";
+            color: #c44569;
+        }
+        
+        .chinese li::before {
+            content: counter(item, upper-roman) ". ";
+            color: #2d6a4f;
+        }
+        
+        .car-name {
+            font-weight: 600;
+            font-size: 18px;
+        }
+        
+        .car-price {
+            color: #e63946;
+            font-weight: 600;
+            font-size: 17px;
+            background: rgba(230, 57, 70, 0.08);
+            padding: 5px 12px;
+            border-radius: 20px;
+        }
+        
+        .btn {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 30px;
+            background: #ffcc00;
+            color: #1a2a6c;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn:hover {
+            background: #ffdd44;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px;
+            color: white;
+            font-size: 0.9rem;
+            background: rgba(0, 0, 0, 0.2);
+            border-radius: 0 0 15px 15px;
+        }
+        
+        @media (max-width: 768px) {
+            .content {
+                padding: 15px;
+            }
+            
+            .car-list li {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .car-price {
+                margin-top: 8px;
+                align-self: flex-end;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>综合HTML页面 - 5个题目</h1>
+            <div class="subtitle">包含所有题目内容，2分钟后自动跳转到山东师范大学首页</div>
+            <div class="countdown-container">
+                页面将在 <span class="countdown" id="countdown">2:00</span> 后自动跳转
+            </div>
+            <a href="https://www.sdnu.edu.cn" class="btn">立即访问山东师范大学</a>
+        </header>
+        
+        <div class="content">
+            <!-- 题目1：公司排名 -->
+            <div class="section">
+                <h2>题目1：全球公司排名（使用h1-h6标签）</h2>
+                <div class="company-list">
+                    <h1>沃尔玛 (Walmart) - 美国6120亿美元 - 行业零售 (h1)</h1>
+                    <h2>亚马逊 (Amazon) - 美国5210亿美元 - 行业电商与科技 (h2)</h2>
+                    <h3>国家电网 (State Grid) - 中国4870亿美元 - 行业公用事业 (h3)</h3>
+                    <h4>沙特阿美 (Saudi Aramco) - 沙特阿拉伯4030亿美元 - 行业石油能源 (h4)</h4>
+                    <h5>中国石化 (Sinopec) - 中国4010亿美元 - 行业石化能源 (h5)</h5>
+                    <h6>中国石油 (CNPC) - 中国3950亿美元 - 行业石化能源 (h6)</h6>
+                </div>
+            </div>
+            
+            <p></p>
+            
+            <!-- 题目2：山东诗人诗词 -->
+            <div class="section">
+                <h2>题目2：山东诗人诗词作品</h2>
+                <div class="poem">
+                    <div class="title">《如梦令·常记溪亭日暮》</div>
+                    <div class="author">李清照</div>
+                    <div class="content">
+常记溪亭日暮，沉醉不知归路。
+兴尽晚回舟，误入藕花深处。
+争渡，争渡，惊起一滩鸥鹭。
+                    </div>
+                </div>
+                
+                <div class="poem">
+                    <div class="title">《青玉案·元夕》</div>
+                    <div class="author">辛弃疾</div>
+                    <div class="content">
+东风夜放花千树，更吹落、星如雨。
+宝马雕车香满路。
+凤箫声动，玉壶光转，一夜鱼龙舞。
+蛾儿雪柳黄金缕，笑语盈盈暗香去。
+众里寻他千百度，蓦然回首，
+那人却在，灯火阑珊处。
+                    </div>
+                </div>
+                
+                <div class="poem">
+                    <div class="title">《望岳》</div>
+                    <div class="author">杜甫</div>
+                    <div class="content">
+岱宗夫如何？齐鲁青未了。
+造化钟神秀，阴阳割昏晓。
+荡胸生曾云，决眦入归鸟。
+会当凌绝顶，一览众山小。
+                    </div>
+                </div>
+            </div>
+            
+            <p></p>
+            
+            <!-- 题目3：秋天丰收食物 -->
+            <div class="section">
+                <h2>题目3：秋天丰收食物</h2>
+                
+                <div class="category fruits">
+                    <h3>秋季水果 (方块标记)</h3>
+                    <ul>
+                        <li>苹果</li>
+                        <li>梨</li>
+                        <li>柿子</li>
+                        <li>石榴</li>
+                        <li>葡萄</li>
+                        <li>柚子</li>
+                        <li>猕猴桃</li>
+                        <li>山楂</li>
+                    </ul>
+                </div>
+                
+                <div class="category vegetables">
+                    <h3>秋季蔬菜 (圆点标记)</h3>
+                    <ul>
+                        <li>南瓜</li>
+                        <li>红薯</li>
+                        <li>山药</li>
+                        <li>莲藕</li>
+                        <li>萝卜</li>
+                        <li>白菜</li>
+                        <li>花椰菜</li>
+                        <li>芋头</li>
+                    </ul>
+                </div>
+                
+                <div class="category meats">
+                    <h3>秋季荤类食物 (圆圈标记)</h3>
+                    <ul>
+                        <li>大闸蟹</li>
+                        <li>秋刀鱼</li>
+                        <li>羊肉</li>
+                        <li>鸭肉</li>
+                        <li>牛肉</li>
+                        <li>鲈鱼</li>
+                        <li>猪肉</li>
+                        <li>鸡肉</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <p></p>
+            
+            <!-- 题目4：汽车价格 -->
+            <div class="section">
+                <h2>题目4：汽车价格从高到低排列</h2>
+                
+                <div class="car-category european-american">
+                    <h3>欧美系汽车（数字标记）</h3>
+                    <ol class="car-list">
+                        <li>
+                            <span class="car-name">劳斯莱斯 幻影</span>
+                            <span class="car-price">¥8,900,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">宾利 慕尚</span>
+                            <span class="car-price">¥5,980,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">兰博基尼 Aventador</span>
+                            <span class="car-price">¥6,130,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">法拉利 488 GTB</span>
+                            <span class="car-price">¥4,088,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">保时捷 911 Turbo S</span>
+                            <span class="car-price">¥2,338,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">奔驰 S级</span>
+                            <span class="car-price">¥1,858,800</span>
+                        </li>
+                        <li>
+                            <span class="car-name">宝马 7系</span>
+                            <span class="car-price">¥1,428,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">奥迪 A8L</span>
+                            <span class="car-price">¥1,148,800</span>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="car-category japanese-korean">
+                    <h3>日韩系汽车（大写字母标记）</h3>
+                    <ol class="car-list">
+                        <li>
+                            <span class="car-name">雷克萨斯 LS</span>
+                            <span class="car-price">¥1,288,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">讴歌 NSX</span>
+                            <span class="car-price">¥2,890,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">英菲尼迪 QX80</span>
+                            <span class="car-price">¥1,528,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">丰田 兰德酷路泽</span>
+                            <span class="car-price">¥1,098,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">日产 GT-R</span>
+                            <span class="car-price">¥1,628,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">本田 雅阁</span>
+                            <span class="car-price">¥259,800</span>
+                        </li>
+                        <li>
+                            <span class="car-name">马自达 CX-9</span>
+                            <span class="car-price">¥338,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">三菱 帕杰罗</span>
+                            <span class="car-price">¥429,800</span>
+                        </li>
+                    </ol>
+                </div>
+                
+                <div class="car-category chinese">
+                    <h3>国产汽车（大写罗马字母标记）</h3>
+                    <ol class="car-list">
+                        <li>
+                            <span class="car-name">红旗 L5</span>
+                            <span class="car-price">¥5,000,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">蔚来 EP9</span>
+                            <span class="car-price">¥9,960,000</span>
+                        </li>
+                        <li>
+                            <span class="car-name">比亚迪 汉EV</span>
+                            <span class="car-price">¥279,500</span>
+                        </li>
+                        <li>
+                            <span class="car-name">吉利 博越</span>
+                            <span class="car-price">¥119,800</span>
+                        </li>
+                        <li>
+                            <span class="car-name">长城 哈弗H6</span>
+                            <span class="car-price">¥106,900</span>
+                        </li>
+                        <li>
+                            <span class="car-name">长安 CS75 PLUS</span>
+                            <span class="car-price">¥129,900</span>
+                        </li>
+                        <li>
+                            <span class="car-name">奇瑞 瑞虎8</span>
+                            <span class="car-price">¥98,900</span>
+                        </li>
+                        <li>
+                            <span class="car-name">荣威 RX5</span>
+                            <span class="car-price">¥109,800</span>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+            
+            <p></p>
+            
+            <!-- 题目5：自动跳转功能 -->
+            <div class="section">
+                <h2>题目5：自动跳转功能</h2>
+                <p>本页面已通过 &lt;meta http-equiv="refresh"&gt; 实现自动跳转功能，将在2分钟后自动跳转到山东师范大学官方网站。</p>
+                <p>如果您不想等待，可以点击页面顶部的"立即访问山东师范大学"按钮。</p>
+                
+                <div style="display: flex; align-items: center; justify-content: center; margin-top: 30px; background: rgba(255, 255, 255, 0.15); border-radius: 10px; padding: 20px;">
+                    <div style="width: 80px; height: 80px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 20px; font-weight: bold; color: #1a2a6c; font-size: 1.2rem;">
+                        山师
+                    </div>
+                    <div style="text-align: left;">
+                        <h3>山东师范大学</h3>
+                        <p>山东省重点大学，坐落于历史文化名城济南</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>© 2023 综合HTML页面 | 本页面通过 &lt;meta http-equiv="refresh"&gt; 实现自动跳转功能</p>
+        </footer>
+    </div>
+
+    <script>
+        // 倒计时功能
+        let timeLeft = 120; // 2分钟 = 120秒
+        
+        function updateCountdown() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('countdown').textContent = 
+                `${minutes}:${seconds < 10 ? '0' : ''}${seconds}`;
+            
+            if (timeLeft > 0) {
+                timeLeft--;
+                setTimeout(updateCountdown, 1000);
+            }
+        }
+        
+        // 页面加载完成后开始倒计时
+        window.onload = function() {
+            updateCountdown();
+        };
+    </script>
+</body>
+</html>
